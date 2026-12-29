@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#09090b">
+  <title>KNOCK 13 — Control</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="noise"></div>
+  <main id="loginView" class="login-wrap">
+    <section class="login-card">
+      <div class="brand-mark">K<span>13</span></div>
+      <p class="eyebrow">SECURE GAME OPERATIONS</p>
+      <h1>KNOCK 13<br><em>CONTROL</em></h1>
+      <p class="muted">Panel administrasi resmi untuk pengelolaan game.</p>
+      <form id="loginForm">
+        <label>Email admin<input id="email" type="email" autocomplete="username" required placeholder="admin@email.com"></label>
+        <label>Password<input id="password" type="password" autocomplete="current-password" required placeholder="Password"></label>
+        <button class="primary" type="submit">Masuk ke dashboard <span>↗</span></button>
+      </form>
+      <p id="loginMessage" class="message" role="status"></p>
+      <small>Akses terbatas untuk akun yang telah disetujui Owner.</small>
+    </section>
+  </main>
+
+  <div id="appView" class="app hidden">
+    <aside class="sidebar">
+      <div class="side-brand"><div class="brand-mark small">K<span>13</span></div><div><b>KNOCK 13</b><small>CONTROL CENTER</small></div></div>
+      <div class="side-label">WORKSPACE</div>
+      <nav id="nav">
+        <button class="nav-item active" data-page="overview">◈ <span>Overview</span></button>
+        <button class="nav-item" data-page="players">♙ <span>Players</span></button>
+        <button class="nav-item" data-page="announcements">▤ <span>Announcements</span></button>
+        <button class="nav-item" data-page="moderation">⛨ <span>Moderation</span></button>
+        <button class="nav-item" data-page="titles">✦ <span>Title management</span></button>
+        <button class="nav-item" data-page="admins">♧ <span>Admin access</span></button>
+        <button class="nav-item" data-page="logs">≡ <span>Activity logs</span></button>
+      </nav>
+      <div class="side-bottom"><span class="live-dot"></span> Secure connection <button id="logoutBtn">Keluar ↗</button></div>
+    </aside>
+
+    <main class="content">
+      <header class="topbar"><div><p class="eyebrow">KNOCK 13 / OPERATIONS</p><h2 id="pageTitle">Overview</h2></div><div class="user-chip"><span class="avatar">K</span><div><b id="userEmail">Admin</b><small id="userRole">ADMIN</small></div></div></header>
+      <section id="page-overview" class="page">
+        <div class="welcome"><div><p class="eyebrow">CONTROL ROOM</p><h1>Game operations<span>.</span></h1><p class="muted">Pantau aktivitas dan kirim instruksi ke server KNOCK 13.</p></div><span class="status-pill"><i></i> API READY</span></div>
+        <div class="stats">
+          <article class="stat"><span>PLAYER TERCATAT</span><b id="statPlayers">—</b><small>Data pemain tersimpan</small></article>
+          <article class="stat"><span>PERINTAH MENUNGGU</span><b id="statCommands">—</b><small>Antrean dari website</small></article>
+          <article class="stat"><span>ADMIN AKTIF</span><b id="statAdmins">—</b><small>Akun terdaftar</small></article>
+        </div>
+        <div class="panel"><div class="panel-head"><div><p class="eyebrow">SYSTEM STATUS</p><h3>Integrasi Roblox</h3></div><span class="status-pill"><i></i> READY</span></div><p class="muted">Website mengirim perintah ke antrean Firebase. Script server Roblox mengambil dan memvalidasi perintah secara berkala. Pastikan HttpService aktif dan script server sudah dipasang.</p><div class="notice">Catatan: status READY berarti backend aktif, bukan bukti bahwa server Roblox sedang online.</div></div>
+      </section>
+
+      <section id="page-players" class="page hidden"><div class="panel"><div class="panel-head"><div><p class="eyebrow">PLAYER DIRECTORY</p><h3>Data pemain</h3></div><button class="ghost" id="refreshPlayers">Refresh</button></div><div class="table-wrap"><table><thead><tr><th>USERNAME</th><th>USER ID</th><th>TERAKHIR TERLIHAT</th></tr></thead><tbody id="playersBody"><tr><td colspan="3">Belum ada data pemain.</td></tr></tbody></table></div></div></section>
+
+      <section id="page-announcements" class="page hidden"><div class="panel narrow"><p class="eyebrow">GLOBAL MESSAGE</p><h3>Kirim pengumuman</h3><form id="announcementForm"><label>Judul<input id="announcementTitle" maxlength="60" required placeholder="Pengumuman KNOCK 13"></label><label>Pesan<textarea id="announcementText" maxlength="500" rows="5" required placeholder="Tulis pengumuman untuk pemain..."></textarea></label><button class="primary" type="submit">Kirim ke semua server ↗</button></form><p class="muted tiny">Perintah masuk antrean dan diproses server Roblox yang aktif.</p></div></section>
+
+      <section id="page-moderation" class="page hidden"><div class="panel narrow"><p class="eyebrow">PLAYER SAFETY</p><h3>Moderasi pemain</h3><form id="moderationForm"><label>UserId Roblox<input id="moderationUserId" inputmode="numeric" pattern="[0-9]+" required placeholder="Contoh: 123456789"></label><label>Alasan<input id="moderationReason" maxlength="180" required placeholder="Alasan tindakan"></label><label>Tindakan<select id="moderationAction"><option value="kick">Kick dari server aktif</option><option value="ban">Ban melalui Roblox ban system</option><option value="unban">Unban</option></select></label><label>Durasi ban<select id="banDuration"><option value="86400">1 hari</option><option value="604800">7 hari</option><option value="2592000">30 hari</option><option value="0">Permanen</option></select></label><button class="danger" type="submit">Kirim tindakan moderasi</button></form><p class="muted tiny">Ban diterapkan oleh server Roblox melalui Players:BanAsync. Pastikan konfigurasi Ban API sesuai pengalaman.</p></div></section>
+
+      <section id="page-titles" class="page hidden"><div class="panel narrow"><p class="eyebrow">PLAYER IDENTITY</p><h3>Title management</h3><form id="titleForm"><label>UserId Roblox<input id="titleUserId" inputmode="numeric" pattern="[0-9]+" required placeholder="UserId pemain"></label><label>Title<input id="titleName" maxlength="30" required placeholder="VIP / Admin / Limited"></label><label>Warna<input id="titleColor" type="color" value="#d94b55"></label><label>Aksi<select id="titleAction"><option value="set">Berikan / ubah title</option><option value="remove">Hapus title</option></select></label><button class="primary" type="submit">Simpan title ↗</button></form><p class="muted tiny">Script Roblox contoh menerapkan title sebagai BillboardGui sederhana di atas karakter.</p></div></section>
+
+      <section id="page-admins" class="page hidden"><div class="panel narrow"><p class="eyebrow">ACCESS CONTROL</p><h3>Tambah admin</h3><p class="muted">Owner dapat mendaftarkan email akun Firebase Authentication sebagai Admin.</p><form id="adminForm"><label>Email admin<input id="adminEmail" type="email" required placeholder="admin@email.com"></label><button class="primary" type="submit">Tambahkan admin ↗</button></form><div class="divider"></div><h3>Daftar admin</h3><div id="adminsList" class="list"></div></div></section>
+
+      <section id="page-logs" class="page hidden"><div class="panel"><div class="panel-head"><div><p class="eyebrow">AUDIT TRAIL</p><h3>Activity logs</h3></div><button class="ghost" id="refreshLogs">Refresh</button></div><div id="logsList" class="list"></div></div></section>
+      <p id="appMessage" class="message" role="status"></p>
+    </main>
+  </div>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>
